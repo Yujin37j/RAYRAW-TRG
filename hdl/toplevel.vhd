@@ -315,6 +315,8 @@ architecture Behavioral of toplevel is
 
   signal trm_event_id             : std_logic_vector(mylib.defTRM.kWidthEventId-1 downto 0);
 
+  signal self_trigger             : std_logic;
+
   -- DCT -----------------------------------------------------------------------------------
   signal daq_gate                 : std_logic;
   signal evb_reset_from_DCT       : std_logic;
@@ -958,7 +960,7 @@ begin
 
       -- Self trigger --
       SelfClear               => '0',
-      SelfL1                  => '0',
+      SelfL1                  => self_trigger,
       SelfL2                  => '0',
       SelfTAG                 => "0000",
 
@@ -1039,7 +1041,7 @@ begin
       readyLocalBus       => ready_LocalBus(kTDC.ID),
 
       -- Self trigger --
-      selfTrig            => open, -- rayraw-v1 has no spare NIM output
+      selfTrig            => self_trigger, -- rayraw-v1 has no spare NIM output, so connect to TRM directory
 
       -- Hit info --
       tdcLeadingHitOut     => tdc_leading_hit,
